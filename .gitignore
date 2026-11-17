@@ -60,3 +60,13 @@ Computer vision research/refs/*.pdf
 cosmos~/
 .cursor/
 .DS_Store
+
+# SAM 3 / SAM 3.1 MOTS benchmark (moved from av-stack): large videos, raw per-frame tracker outputs,
+# and the EKF layer's downloaded ground truth, calibration and SAM outputs (rebuild with the scripts)
+sam_mots_benchmark/**/*.mp4
+sam_mots_benchmark/**/*.mov
+sam_mots_benchmark/pod_results/trackers/*/*/data/
+sam_mots_benchmark/ekf/_data/
+sam_mots_benchmark/**/results/
+sam_mots_benchmark/**/logs/
+sam_mots_benchmark/**/videos/
