@@ -14,6 +14,7 @@ filter alone decides every identity. --pixel runs KITTI with the image-plane mod
 Method and every value below: README.md in this folder.
 """
 import math
+import os
 import sys
 import time
 from collections import defaultdict
@@ -87,13 +88,17 @@ class Ground:
     KITTI's 3-D labels); how tall it looks is off by 7 % there, because cars differ less than roads do."""
     size = True
 
-    def __init__(self, seq, width, height):
+    def __init__(self, seq, width, height, *, intrinsics=None, motion=None):
         self.dt, self.W, self.H = 0.1, width, height
-        P2 = next(l for l in (DATA / f"x_data_tracking_calib/training/calib/{seq}.txt").read_text().splitlines() if l.startswith("P2"))
-        p = [float(v) for v in P2.split()[1:]]
-        self.fx, self.cx, self.fy, self.cy = p[0], p[2], p[5], p[6]
-        ox = np.loadtxt(DATA / f"x_data_tracking_oxts/training/oxts/{seq}.txt")
-        self.yaw, self.vf, self.vl = ox[:, 5], ox[:, 8], ox[:, 9]   # heading (rad, left turn positive), speed ahead, speed left
+        if intrinsics is None:
+            lines = (DATA / f"x_data_tracking_calib/training/calib/{seq}.txt").read_text().splitlines()
+            p = [float(v) for v in next(line for line in lines if line.startswith("P2")).split()[1:]]
+            intrinsics = p[0], p[2], p[5], p[6]
+        if motion is None:
+            ox = np.loadtxt(DATA / f"x_data_tracking_oxts/training/oxts/{seq}.txt")
+            motion = ox[:, 5], ox[:, 8], ox[:, 9]
+        self.fx, self.cx, self.fy, self.cy = intrinsics
+        self.yaw, self.vf, self.vl = motion   # heading (rad, left turn positive), speed ahead, speed left
 
     def z(self, box):                               # centre column, row where it meets the road, height in pixels
         return np.array([box[0] + box[2] / 2, box[1] + box[3], box[3]])
@@ -305,7 +310,8 @@ def boxes(rows):
 def camera(bench, seq, h, w, pixel=False):
     if bench == "kitti":
         return Pixel(10, w, h) if pixel else Ground(seq, w, h)
-    ini = (DATA / f"x_data/data/gt/mot_challenge/MOTS-train/{seq}/seqinfo.ini").read_text()
+    mots_gt = Path(os.environ.get("MOTS_GT", DATA / "x_data/data/gt/mot_challenge/MOTS-train"))
+    ini = (mots_gt / seq / "seqinfo.ini").read_text()
     return Pixel(float(ini.split("frameRate=")[1].split()[0]), w, h)
 
 
@@ -329,7 +335,9 @@ def run_file(bench, src, dst, pixel=False, scratch=False, relink=True, on_frame=
 
 
 def self_check():
-    cam = Ground("0008", 1242, 375)
+    # Test the projection and yaw update on a known pinhole camera without a KITTI download.
+    cam = Ground(None, 1280, 384, intrinsics=(720., 640., 720., 192.),
+                 motion=(np.array([0., 0.1]), np.array([10., 10.]), np.zeros(2)))
     x = np.array([2.0, 20.0, 0, 0])
     b, _ = cam.birth(cam.h(x), np.eye(3))
     assert np.allclose(b, x, atol=1e-6), "pixel -> road -> pixel must return the same point"
@@ -341,7 +349,6 @@ def self_check():
     assert main_box(50, 80, rle).tolist() == [20, 10, 20, 20], "a stray speck must not move the measured box"
     num = np.array([(cam.h(x + e) - cam.h(x - e)) / 2e-5 for e in np.eye(4) * 1e-5]).T
     assert np.allclose(num, cam.jac(x), atol=1e-4), "Jacobian must match a numerical derivative"
-    cam.yaw, cam.vf, cam.vl = np.array([0, 0.1]), np.array([10.0, 10.0]), np.zeros(2)
     y, _ = cam.ego(1, np.array([0, 10.0, 0, 0]), np.eye(4))
     assert y[0] > 0 and y[1] < 10, "a left turn while driving ahead moves a point ahead to the right and closer"
 

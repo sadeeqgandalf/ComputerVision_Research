@@ -96,6 +96,7 @@ MOT17 labels' `train` directory and `TRACKERS` to a local directory containing
 
 ```bash
 GT="$TE/gt/mot_challenge/MOTS-train"
+export MOTS_GT="$GT"
 REF="$TE/trackers/mot_challenge/MOTS-train/track_rcnn"
 python ekf/ekf_relink.py mots "$TRACKERS/SAM3" "$TRACKERS/SAM3_EKF"
 python ekf/ekf_relink.py mots "$TRACKERS/SAM3.1" "$TRACKERS/SAM3.1_EKF"
