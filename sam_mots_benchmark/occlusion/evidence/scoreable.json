@@ -1,0 +1,723 @@
+{
+  "summary": [
+    {
+      "subset": "all events",
+      "SAM3 events": 197,
+      "SAM3 kept": 190,
+      "SAM3 switched": 7,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 9,
+      "SAM3 recovery": 0.9644670050761421,
+      "SAM3 recovery_ci": [
+        0.9358957219251337,
+        0.9864864864864865
+      ],
+      "SAM3 reassociation": 0.9644670050761421,
+      "SAM3_EKF events": 197,
+      "SAM3_EKF kept": 188,
+      "SAM3_EKF switched": 9,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 9,
+      "SAM3_EKF recovery": 0.9543147208121827,
+      "SAM3_EKF recovery_ci": [
+        0.9238578680203046,
+        0.9805825242718447
+      ],
+      "SAM3_EKF reassociation": 0.9543147208121827,
+      "SAM3.1 events": 174,
+      "SAM3.1 kept": 114,
+      "SAM3.1 switched": 56,
+      "SAM3.1 lost": 4,
+      "SAM3.1 not_tracked_before": 32,
+      "SAM3.1 recovery": 0.6551724137931034,
+      "SAM3.1 recovery_ci": [
+        0.5663249938529629,
+        0.7362637362637363
+      ],
+      "SAM3.1 reassociation": 0.6705882352941176,
+      "SAM3.1_EKF events": 174,
+      "SAM3.1_EKF kept": 126,
+      "SAM3.1_EKF switched": 44,
+      "SAM3.1_EKF lost": 4,
+      "SAM3.1_EKF not_tracked_before": 32,
+      "SAM3.1_EKF recovery": 0.7241379310344828,
+      "SAM3.1_EKF recovery_ci": [
+        0.6395348837209303,
+        0.8031936693407743
+      ],
+      "SAM3.1_EKF reassociation": 0.7411764705882353,
+      "track_rcnn events": 177,
+      "track_rcnn kept": 51,
+      "track_rcnn switched": 117,
+      "track_rcnn lost": 9,
+      "track_rcnn not_tracked_before": 29,
+      "track_rcnn recovery": 0.288135593220339,
+      "track_rcnn recovery_ci": [
+        0.20945945945945946,
+        0.36764705882352944
+      ],
+      "track_rcnn reassociation": 0.30357142857142855
+    },
+    {
+      "subset": "duration <0.5 s",
+      "SAM3 events": 100,
+      "SAM3 kept": 99,
+      "SAM3 switched": 1,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 2,
+      "SAM3 recovery": 0.99,
+      "SAM3 recovery_ci": [
+        0.9666666666666667,
+        1.0
+      ],
+      "SAM3 reassociation": 0.99,
+      "SAM3_EKF events": 100,
+      "SAM3_EKF kept": 98,
+      "SAM3_EKF switched": 2,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 2,
+      "SAM3_EKF recovery": 0.98,
+      "SAM3_EKF recovery_ci": [
+        0.9484536082474226,
+        1.0
+      ],
+      "SAM3_EKF reassociation": 0.98,
+      "SAM3.1 events": 86,
+      "SAM3.1 kept": 69,
+      "SAM3.1 switched": 16,
+      "SAM3.1 lost": 1,
+      "SAM3.1 not_tracked_before": 16,
+      "SAM3.1 recovery": 0.8023255813953488,
+      "SAM3.1 recovery_ci": [
+        0.7083333333333334,
+        0.8915744057310321
+      ],
+      "SAM3.1 reassociation": 0.8117647058823529,
+      "SAM3.1_EKF events": 86,
+      "SAM3.1_EKF kept": 70,
+      "SAM3.1_EKF switched": 15,
+      "SAM3.1_EKF lost": 1,
+      "SAM3.1_EKF not_tracked_before": 16,
+      "SAM3.1_EKF recovery": 0.813953488372093,
+      "SAM3.1_EKF recovery_ci": [
+        0.7160493827160493,
+        0.9012345679012346
+      ],
+      "SAM3.1_EKF reassociation": 0.8235294117647058,
+      "track_rcnn events": 89,
+      "track_rcnn kept": 40,
+      "track_rcnn switched": 46,
+      "track_rcnn lost": 3,
+      "track_rcnn not_tracked_before": 13,
+      "track_rcnn recovery": 0.449438202247191,
+      "track_rcnn recovery_ci": [
+        0.3333333333333333,
+        0.5681818181818182
+      ],
+      "track_rcnn reassociation": 0.46511627906976744
+    },
+    {
+      "subset": "duration 0.5-1 s",
+      "SAM3 events": 44,
+      "SAM3 kept": 42,
+      "SAM3 switched": 2,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 5,
+      "SAM3 recovery": 0.9545454545454546,
+      "SAM3 recovery_ci": [
+        0.8837209302325582,
+        1.0
+      ],
+      "SAM3 reassociation": 0.9545454545454546,
+      "SAM3_EKF events": 44,
+      "SAM3_EKF kept": 42,
+      "SAM3_EKF switched": 2,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 5,
+      "SAM3_EKF recovery": 0.9545454545454546,
+      "SAM3_EKF recovery_ci": [
+        0.8863636363636364,
+        1.0
+      ],
+      "SAM3_EKF reassociation": 0.9545454545454546,
+      "SAM3.1 events": 42,
+      "SAM3.1 kept": 23,
+      "SAM3.1 switched": 17,
+      "SAM3.1 lost": 2,
+      "SAM3.1 not_tracked_before": 7,
+      "SAM3.1 recovery": 0.5476190476190477,
+      "SAM3.1 recovery_ci": [
+        0.3953488372093023,
+        0.6923076923076923
+      ],
+      "SAM3.1 reassociation": 0.575,
+      "SAM3.1_EKF events": 42,
+      "SAM3.1_EKF kept": 31,
+      "SAM3.1_EKF switched": 9,
+      "SAM3.1_EKF lost": 2,
+      "SAM3.1_EKF not_tracked_before": 7,
+      "SAM3.1_EKF recovery": 0.7380952380952381,
+      "SAM3.1_EKF recovery_ci": [
+        0.5945945945945946,
+        0.8611111111111112
+      ],
+      "SAM3.1_EKF reassociation": 0.775,
+      "track_rcnn events": 41,
+      "track_rcnn kept": 8,
+      "track_rcnn switched": 32,
+      "track_rcnn lost": 1,
+      "track_rcnn not_tracked_before": 8,
+      "track_rcnn recovery": 0.1951219512195122,
+      "track_rcnn recovery_ci": [
+        0.06976744186046512,
+        0.34147946084723985
+      ],
+      "track_rcnn reassociation": 0.2
+    },
+    {
+      "subset": "duration 1-2 s",
+      "SAM3 events": 30,
+      "SAM3 kept": 30,
+      "SAM3 switched": 0,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 2,
+      "SAM3 recovery": 1.0,
+      "SAM3 recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3 reassociation": 1.0,
+      "SAM3_EKF events": 30,
+      "SAM3_EKF kept": 29,
+      "SAM3_EKF switched": 1,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 2,
+      "SAM3_EKF recovery": 0.9666666666666667,
+      "SAM3_EKF recovery_ci": [
+        0.8888888888888888,
+        1.0
+      ],
+      "SAM3_EKF reassociation": 0.9666666666666667,
+      "SAM3.1 events": 24,
+      "SAM3.1 kept": 13,
+      "SAM3.1 switched": 11,
+      "SAM3.1 lost": 0,
+      "SAM3.1 not_tracked_before": 8,
+      "SAM3.1 recovery": 0.5416666666666666,
+      "SAM3.1 recovery_ci": [
+        0.30434782608695654,
+        0.7430357142857117
+      ],
+      "SAM3.1 reassociation": 0.5416666666666666,
+      "SAM3.1_EKF events": 24,
+      "SAM3.1_EKF kept": 15,
+      "SAM3.1_EKF switched": 9,
+      "SAM3.1_EKF lost": 0,
+      "SAM3.1_EKF not_tracked_before": 8,
+      "SAM3.1_EKF recovery": 0.625,
+      "SAM3.1_EKF recovery_ci": [
+        0.38095238095238093,
+        0.8214285714285714
+      ],
+      "SAM3.1_EKF reassociation": 0.625,
+      "track_rcnn events": 27,
+      "track_rcnn kept": 2,
+      "track_rcnn switched": 21,
+      "track_rcnn lost": 4,
+      "track_rcnn not_tracked_before": 5,
+      "track_rcnn recovery": 0.07407407407407407,
+      "track_rcnn recovery_ci": [
+        0.0,
+        0.19230769230769232
+      ],
+      "track_rcnn reassociation": 0.08695652173913043
+    },
+    {
+      "subset": "duration >=2 s",
+      "SAM3 events": 23,
+      "SAM3 kept": 19,
+      "SAM3 switched": 4,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 0,
+      "SAM3 recovery": 0.8260869565217391,
+      "SAM3 recovery_ci": [
+        0.6666666666666666,
+        0.9583333333333334
+      ],
+      "SAM3 reassociation": 0.8260869565217391,
+      "SAM3_EKF events": 23,
+      "SAM3_EKF kept": 19,
+      "SAM3_EKF switched": 4,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 0,
+      "SAM3_EKF recovery": 0.8260869565217391,
+      "SAM3_EKF recovery_ci": [
+        0.6666666666666666,
+        0.9583333333333334
+      ],
+      "SAM3_EKF reassociation": 0.8260869565217391,
+      "SAM3.1 events": 22,
+      "SAM3.1 kept": 9,
+      "SAM3.1 switched": 12,
+      "SAM3.1 lost": 1,
+      "SAM3.1 not_tracked_before": 1,
+      "SAM3.1 recovery": 0.4090909090909091,
+      "SAM3.1 recovery_ci": [
+        0.2,
+        0.625
+      ],
+      "SAM3.1 reassociation": 0.42857142857142855,
+      "SAM3.1_EKF events": 22,
+      "SAM3.1_EKF kept": 10,
+      "SAM3.1_EKF switched": 11,
+      "SAM3.1_EKF lost": 1,
+      "SAM3.1_EKF not_tracked_before": 1,
+      "SAM3.1_EKF recovery": 0.45454545454545453,
+      "SAM3.1_EKF recovery_ci": [
+        0.23809523809523808,
+        0.6666666666666666
+      ],
+      "SAM3.1_EKF reassociation": 0.47619047619047616,
+      "track_rcnn events": 20,
+      "track_rcnn kept": 1,
+      "track_rcnn switched": 18,
+      "track_rcnn lost": 1,
+      "track_rcnn not_tracked_before": 3,
+      "track_rcnn recovery": 0.05,
+      "track_rcnn recovery_ci": [
+        0.0,
+        0.16684782608695387
+      ],
+      "track_rcnn reassociation": 0.05263157894736842
+    },
+    {
+      "subset": "depth partial (min vis 0.10-0.25)",
+      "SAM3 events": 43,
+      "SAM3 kept": 43,
+      "SAM3 switched": 0,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 1,
+      "SAM3 recovery": 1.0,
+      "SAM3 recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3 reassociation": 1.0,
+      "SAM3_EKF events": 43,
+      "SAM3_EKF kept": 43,
+      "SAM3_EKF switched": 0,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 1,
+      "SAM3_EKF recovery": 1.0,
+      "SAM3_EKF recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3_EKF reassociation": 1.0,
+      "SAM3.1 events": 36,
+      "SAM3.1 kept": 32,
+      "SAM3.1 switched": 4,
+      "SAM3.1 lost": 0,
+      "SAM3.1 not_tracked_before": 8,
+      "SAM3.1 recovery": 0.8888888888888888,
+      "SAM3.1 recovery_ci": [
+        0.7777777777777778,
+        0.9743589743589743
+      ],
+      "SAM3.1 reassociation": 0.8888888888888888,
+      "SAM3.1_EKF events": 36,
+      "SAM3.1_EKF kept": 33,
+      "SAM3.1_EKF switched": 3,
+      "SAM3.1_EKF lost": 0,
+      "SAM3.1_EKF not_tracked_before": 8,
+      "SAM3.1_EKF recovery": 0.9166666666666666,
+      "SAM3.1_EKF recovery_ci": [
+        0.8108108108108109,
+        1.0
+      ],
+      "SAM3.1_EKF reassociation": 0.9166666666666666,
+      "track_rcnn events": 36,
+      "track_rcnn kept": 22,
+      "track_rcnn switched": 11,
+      "track_rcnn lost": 3,
+      "track_rcnn not_tracked_before": 8,
+      "track_rcnn recovery": 0.6111111111111112,
+      "track_rcnn recovery_ci": [
+        0.4444444444444444,
+        0.7741935483870968
+      ],
+      "track_rcnn reassociation": 0.6666666666666666
+    },
+    {
+      "subset": "depth heavy/full (min vis < 0.10)",
+      "SAM3 events": 154,
+      "SAM3 kept": 147,
+      "SAM3 switched": 7,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 8,
+      "SAM3 recovery": 0.9545454545454546,
+      "SAM3 recovery_ci": [
+        0.9194630872483222,
+        0.9827586206896551
+      ],
+      "SAM3 reassociation": 0.9545454545454546,
+      "SAM3_EKF events": 154,
+      "SAM3_EKF kept": 145,
+      "SAM3_EKF switched": 9,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 8,
+      "SAM3_EKF recovery": 0.9415584415584416,
+      "SAM3_EKF recovery_ci": [
+        0.9025974025974026,
+        0.9746835443037974
+      ],
+      "SAM3_EKF reassociation": 0.9415584415584416,
+      "SAM3.1 events": 138,
+      "SAM3.1 kept": 82,
+      "SAM3.1 switched": 52,
+      "SAM3.1 lost": 4,
+      "SAM3.1 not_tracked_before": 24,
+      "SAM3.1 recovery": 0.5942028985507246,
+      "SAM3.1 recovery_ci": [
+        0.5,
+        0.6838794567062817
+      ],
+      "SAM3.1 reassociation": 0.6119402985074627,
+      "SAM3.1_EKF events": 138,
+      "SAM3.1_EKF kept": 93,
+      "SAM3.1_EKF switched": 41,
+      "SAM3.1_EKF lost": 4,
+      "SAM3.1_EKF not_tracked_before": 24,
+      "SAM3.1_EKF recovery": 0.6739130434782609,
+      "SAM3.1_EKF recovery_ci": [
+        0.5777777777777777,
+        0.762589928057554
+      ],
+      "SAM3.1_EKF reassociation": 0.6940298507462687,
+      "track_rcnn events": 141,
+      "track_rcnn kept": 29,
+      "track_rcnn switched": 106,
+      "track_rcnn lost": 6,
+      "track_rcnn not_tracked_before": 21,
+      "track_rcnn recovery": 0.20567375886524822,
+      "track_rcnn recovery_ci": [
+        0.14,
+        0.2733812949640288
+      ],
+      "track_rcnn reassociation": 0.21481481481481482
+    },
+    {
+      "subset": "MOTS20-02",
+      "SAM3 events": 49,
+      "SAM3 kept": 44,
+      "SAM3 switched": 5,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 3,
+      "SAM3 recovery": 0.8979591836734694,
+      "SAM3 recovery_ci": [
+        0.8,
+        0.9736842105263158
+      ],
+      "SAM3 reassociation": 0.8979591836734694,
+      "SAM3_EKF events": 49,
+      "SAM3_EKF kept": 44,
+      "SAM3_EKF switched": 5,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 3,
+      "SAM3_EKF recovery": 0.8979591836734694,
+      "SAM3_EKF recovery_ci": [
+        0.8,
+        0.9692307692307692
+      ],
+      "SAM3_EKF reassociation": 0.8979591836734694,
+      "SAM3.1 events": 48,
+      "SAM3.1 kept": 26,
+      "SAM3.1 switched": 22,
+      "SAM3.1 lost": 0,
+      "SAM3.1 not_tracked_before": 4,
+      "SAM3.1 recovery": 0.5416666666666666,
+      "SAM3.1 recovery_ci": [
+        0.3442622950819672,
+        0.7450980392156863
+      ],
+      "SAM3.1 reassociation": 0.5416666666666666,
+      "SAM3.1_EKF events": 48,
+      "SAM3.1_EKF kept": 27,
+      "SAM3.1_EKF switched": 21,
+      "SAM3.1_EKF lost": 0,
+      "SAM3.1_EKF not_tracked_before": 4,
+      "SAM3.1_EKF recovery": 0.5625,
+      "SAM3.1_EKF recovery_ci": [
+        0.36585365853658536,
+        0.75
+      ],
+      "SAM3.1_EKF reassociation": 0.5625,
+      "track_rcnn events": 40,
+      "track_rcnn kept": 6,
+      "track_rcnn switched": 31,
+      "track_rcnn lost": 3,
+      "track_rcnn not_tracked_before": 12,
+      "track_rcnn recovery": 0.15,
+      "track_rcnn recovery_ci": [
+        0.02702702702702703,
+        0.3
+      ],
+      "track_rcnn reassociation": 0.16216216216216217
+    },
+    {
+      "subset": "MOTS20-05",
+      "SAM3 events": 77,
+      "SAM3 kept": 75,
+      "SAM3 switched": 2,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 3,
+      "SAM3 recovery": 0.974025974025974,
+      "SAM3 recovery_ci": [
+        0.9324324324324325,
+        1.0
+      ],
+      "SAM3 reassociation": 0.974025974025974,
+      "SAM3_EKF events": 77,
+      "SAM3_EKF kept": 73,
+      "SAM3_EKF switched": 4,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 3,
+      "SAM3_EKF recovery": 0.948051948051948,
+      "SAM3_EKF recovery_ci": [
+        0.8947368421052632,
+        0.9882352941176471
+      ],
+      "SAM3_EKF reassociation": 0.948051948051948,
+      "SAM3.1 events": 57,
+      "SAM3.1 kept": 36,
+      "SAM3.1 switched": 18,
+      "SAM3.1 lost": 3,
+      "SAM3.1 not_tracked_before": 23,
+      "SAM3.1 recovery": 0.631578947368421,
+      "SAM3.1 recovery_ci": [
+        0.5,
+        0.7413793103448276
+      ],
+      "SAM3.1 reassociation": 0.6666666666666666,
+      "SAM3.1_EKF events": 57,
+      "SAM3.1_EKF kept": 45,
+      "SAM3.1_EKF switched": 9,
+      "SAM3.1_EKF lost": 3,
+      "SAM3.1_EKF not_tracked_before": 23,
+      "SAM3.1_EKF recovery": 0.7894736842105263,
+      "SAM3.1_EKF recovery_ci": [
+        0.6666666666666666,
+        0.8913043478260869
+      ],
+      "SAM3.1_EKF reassociation": 0.8333333333333334,
+      "track_rcnn events": 71,
+      "track_rcnn kept": 23,
+      "track_rcnn switched": 44,
+      "track_rcnn lost": 4,
+      "track_rcnn not_tracked_before": 9,
+      "track_rcnn recovery": 0.323943661971831,
+      "track_rcnn recovery_ci": [
+        0.18333333333333332,
+        0.4666666666666667
+      ],
+      "track_rcnn reassociation": 0.34328358208955223
+    },
+    {
+      "subset": "MOTS20-09",
+      "SAM3 events": 41,
+      "SAM3 kept": 41,
+      "SAM3 switched": 0,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 0,
+      "SAM3 recovery": 1.0,
+      "SAM3 recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3 reassociation": 1.0,
+      "SAM3_EKF events": 41,
+      "SAM3_EKF kept": 41,
+      "SAM3_EKF switched": 0,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 0,
+      "SAM3_EKF recovery": 1.0,
+      "SAM3_EKF recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3_EKF reassociation": 1.0,
+      "SAM3.1 events": 41,
+      "SAM3.1 kept": 35,
+      "SAM3.1 switched": 6,
+      "SAM3.1 lost": 0,
+      "SAM3.1 not_tracked_before": 0,
+      "SAM3.1 recovery": 0.8536585365853658,
+      "SAM3.1 recovery_ci": [
+        0.7380952380952381,
+        1.0
+      ],
+      "SAM3.1 reassociation": 0.8536585365853658,
+      "SAM3.1_EKF events": 41,
+      "SAM3.1_EKF kept": 36,
+      "SAM3.1_EKF switched": 5,
+      "SAM3.1_EKF lost": 0,
+      "SAM3.1_EKF not_tracked_before": 0,
+      "SAM3.1_EKF recovery": 0.8780487804878049,
+      "SAM3.1_EKF recovery_ci": [
+        0.7948529411764705,
+        1.0
+      ],
+      "SAM3.1_EKF reassociation": 0.8780487804878049,
+      "track_rcnn events": 39,
+      "track_rcnn kept": 13,
+      "track_rcnn switched": 25,
+      "track_rcnn lost": 1,
+      "track_rcnn not_tracked_before": 2,
+      "track_rcnn recovery": 0.3333333333333333,
+      "track_rcnn recovery_ci": [
+        0.18181818181818182,
+        0.5
+      ],
+      "track_rcnn reassociation": 0.34210526315789475
+    },
+    {
+      "subset": "MOTS20-11",
+      "SAM3 events": 30,
+      "SAM3 kept": 30,
+      "SAM3 switched": 0,
+      "SAM3 lost": 0,
+      "SAM3 not_tracked_before": 3,
+      "SAM3 recovery": 1.0,
+      "SAM3 recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3 reassociation": 1.0,
+      "SAM3_EKF events": 30,
+      "SAM3_EKF kept": 30,
+      "SAM3_EKF switched": 0,
+      "SAM3_EKF lost": 0,
+      "SAM3_EKF not_tracked_before": 3,
+      "SAM3_EKF recovery": 1.0,
+      "SAM3_EKF recovery_ci": [
+        1.0,
+        1.0
+      ],
+      "SAM3_EKF reassociation": 1.0,
+      "SAM3.1 events": 28,
+      "SAM3.1 kept": 17,
+      "SAM3.1 switched": 10,
+      "SAM3.1 lost": 1,
+      "SAM3.1 not_tracked_before": 5,
+      "SAM3.1 recovery": 0.6071428571428571,
+      "SAM3.1 recovery_ci": [
+        0.375,
+        0.7608695652173914
+      ],
+      "SAM3.1 reassociation": 0.6296296296296297,
+      "SAM3.1_EKF events": 28,
+      "SAM3.1_EKF kept": 18,
+      "SAM3.1_EKF switched": 9,
+      "SAM3.1_EKF lost": 1,
+      "SAM3.1_EKF not_tracked_before": 5,
+      "SAM3.1_EKF recovery": 0.6428571428571429,
+      "SAM3.1_EKF recovery_ci": [
+        0.3684210526315789,
+        0.8261244377811089
+      ],
+      "SAM3.1_EKF reassociation": 0.6666666666666666,
+      "track_rcnn events": 27,
+      "track_rcnn kept": 9,
+      "track_rcnn switched": 17,
+      "track_rcnn lost": 1,
+      "track_rcnn not_tracked_before": 6,
+      "track_rcnn recovery": 0.3333333333333333,
+      "track_rcnn recovery_ci": [
+        0.18181818181818182,
+        0.4375
+      ],
+      "track_rcnn reassociation": 0.34615384615384615
+    }
+  ],
+  "paired": {
+    "events_tracked_before_by_both": 174,
+    "only_SAM3_kept": 55,
+    "only_SAM3.1_kept": 1,
+    "both_kept": 113,
+    "neither_kept": 5,
+    "mcnemar_exact_p": 1.582067810090848e-15
+  },
+  "control_no_occlusion": {
+    "SAM3": {
+      "windows": 522,
+      "same_id_rate": 0.9808429118773946,
+      "ci": [
+        0.9627892532139246,
+        0.9937888198757764
+      ],
+      "kept": 512,
+      "lost": 7,
+      "switched": 3
+    },
+    "SAM3_EKF": {
+      "windows": 522,
+      "same_id_rate": 0.9827586206896551,
+      "ci": [
+        0.9655155867363824,
+        0.9949581946872709
+      ],
+      "kept": 513,
+      "lost": 7,
+      "switched": 2
+    },
+    "SAM3.1": {
+      "windows": 468,
+      "same_id_rate": 0.9465811965811965,
+      "ci": [
+        0.9197246705733545,
+        0.968379892754218
+      ],
+      "kept": 443,
+      "lost": 7,
+      "switched": 18
+    },
+    "SAM3.1_EKF": {
+      "windows": 468,
+      "same_id_rate": 0.9658119658119658,
+      "ci": [
+        0.9409521934758156,
+        0.9855677527470197
+      ],
+      "kept": 452,
+      "lost": 7,
+      "switched": 9
+    },
+    "track_rcnn": {
+      "windows": 502,
+      "same_id_rate": 0.8884462151394422,
+      "ci": [
+        0.8399096193152785,
+        0.9281442785506492
+      ],
+      "kept": 446,
+      "lost": 32,
+      "switched": 24
+    }
+  },
+  "paired_difference": {
+    "people": 76,
+    "gap": 0.3103448275862069,
+    "ci": [
+      0.231577651024112,
+      0.39285714285714285
+    ],
+    "omit_sequence": {
+      "MOTS20-02": 0.29365079365079366,
+      "MOTS20-05": 0.2905982905982906,
+      "MOTS20-09": 0.3609022556390977,
+      "MOTS20-11": 0.2945205479452055
+    }
+  },
+  "events": 206,
+  "people_with_events": 95
+}

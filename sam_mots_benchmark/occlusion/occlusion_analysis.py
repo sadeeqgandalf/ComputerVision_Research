@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Identity through occlusion on MOTS20 train (see OCCLUSION_PROTOCOL.md; thresholds fixed there).
 
-    python occlusion_analysis.py --mots-gt TrackEval/data/gt/mot_challenge/MOTS-train \
-        --mot17 occlusion/mot17/train --trackers trackers/mots_challenge --out occlusion/results
+    See RESULTS.md for the raw-mask and data-free replication commands.
 """
 from __future__ import annotations
 
@@ -126,6 +125,13 @@ def find_events(track: dict, fps: float):
     return events
 
 
+def scoreable(gt, pid: int, ev: dict, fps: float) -> bool:
+    """Amendment 17 Nov 2026: the person has a MOTS20 mask in the pre window and in the post window."""
+    pre = range(ev["start"] - 1, ev["start"] - 1 - int(round(PRE_S * fps)), -1)
+    post = range(ev["end"] + 1, ev["end"] + 1 + int(round(POST_S * fps)))
+    return any(pid in gt.get(f, {}) for f in pre) and any(pid in gt.get(f, {}) for f in post)
+
+
 def outcome(ids: dict, pid: int, ev: dict, fps: float):
     pre = next((ids[(pid, f)] for f in range(ev["start"] - 1, ev["start"] - 1 - int(round(PRE_S * fps)), -1)
                 if (pid, f) in ids), None)
@@ -164,13 +170,12 @@ def boot_ci(groups: dict, num, den, rng):
     keys = list(groups)
     if not keys:
         return (float("nan"), float("nan"))
-    vals = []
-    arr = [np.array([o in num for o in groups[k]]) for k in keys]
-    dn = [np.array([o in den for o in groups[k]]) for k in keys]
-    for _ in range(N_BOOT):
-        idx = rng.integers(0, len(keys), len(keys))
-        n = sum(dn[i].sum() for i in idx)
-        vals.append(sum((arr[i] & dn[i]).sum() for i in idx) / n if n else np.nan)
+    # Draw exactly the same person indices as the original scalar implementation.
+    kept = np.array([sum(o in num and o in den for o in groups[k]) for k in keys])
+    eligible = np.array([sum(o in den for o in groups[k]) for k in keys])
+    idx = rng.integers(0, len(keys), (N_BOOT, len(keys)))
+    n = eligible[idx].sum(axis=1)
+    vals = np.divide(kept[idx].sum(axis=1), n, out=np.full(N_BOOT, np.nan), where=n > 0)
     return tuple(np.nanpercentile(vals, [2.5, 97.5]))
 
 
@@ -181,8 +186,13 @@ def main():
     ap.add_argument("--trackers", type=Path, required=True)
     ap.add_argument("--reference", type=Path, required=True, help="TrackR-CNN tracker folder (contains data/)")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--names", nargs="+", default=TRACKERS, help="tracker folders under --trackers (track_rcnn: --reference)")
+    ap.add_argument("--scoreable-only", action="store_true",
+                    help="amendment 17 Nov 2026: keep only events with a MOTS20 mask before and after the hide")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
+    if not {"SAM3", "SAM3.1"}.issubset(a.names):
+        ap.error("The paired comparison requires SAM3 and SAM3.1")
 
     rows, ctrl_rows, link_report = [], [], {}
     for seq in SEQS:
@@ -195,24 +205,41 @@ def main():
         for f, people in gt.items():
             for p in people:
                 person_frames[p].append(f)
-        tdir = {t: (a.reference if t == "track_rcnn" else a.trackers / t) for t in TRACKERS}
-        ids = {t: tracker_ids(gt, load_mots(tdir[t] / "data" / f"{seq}.txt")) for t in TRACKERS}
+        tdir = {t: (a.reference if t == "track_rcnn" else a.trackers / t) for t in a.names}
+        ids = {t: tracker_ids(gt, load_mots(tdir[t] / "data" / f"{seq}.txt")) for t in a.names}
         for pid, tid17 in link.items():
             track = mot17[tid17]
             for ev in find_events(track, fps):
-                row = {"seq": seq, "person": pid, "mot17_id": tid17, **ev}
-                for t in TRACKERS:
+                eligible = scoreable(gt, pid, ev, fps)
+                if a.scoreable_only and not eligible:
+                    continue
+                duration = next(label for lo, hi, label in DUR_BINS if lo <= ev["seconds"] < hi)
+                row = {"seq": seq, "person": pid, "mot17_id": tid17, **ev,
+                       "scoreable": int(eligible), "duration": duration, "heavy": int(ev["min_vis"] < HEAVY_VIS)}
+                for t in a.names:
                     row[t] = outcome(ids[t], pid, ev, fps)
                 rows.append(row)
-            for t in TRACKERS:
+            for t in a.names:
                 for o in control(ids[t], pid, sorted(person_frames[pid]), track, fps):
                     ctrl_rows.append({"seq": seq, "person": pid, "tracker": t, "outcome": o})
         print(seq, link_report[seq], "events:", sum(r["seq"] == seq for r in rows), flush=True)
 
-    with open(a.out / "events.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    for name, data in (("events", rows), ("controls", ctrl_rows)):
+        with open(a.out / f"{name}.csv", "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(data[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(data)
+    result = {"linking": link_report, **summarize_events(rows, ctrl_rows, a.names)}
+    (a.out / "occlusion_results.json").write_text(json.dumps(result, indent=1, default=float))
+    print(json.dumps(result["paired"], indent=1, default=float))
+    for s in result["summary"]:
+        print(f"{s['subset']:<38}" + "  ".join(
+            f"{t}: {s[f'{t} recovery']*100:5.1f}% [{s[f'{t} recovery_ci'][0]*100:4.1f}-{s[f'{t} recovery_ci'][1]*100:4.1f}] n={s[f'{t} events']}"
+            for t in a.names))
+
+
+def summarize_events(rows, ctrl_rows, trackers):
+    """Shared estimators for private mask runs and the public, binned event ledger."""
 
     def rng_for(label, t):                       # independent stream per (subset, tracker): CIs do not depend on the tracker set
         return np.random.default_rng([SEED, zlib.crc32(f"{label}|{t}".encode())])
@@ -220,7 +247,7 @@ def main():
 
     def summarize(sel, label):
         out = {"subset": label}
-        for t in TRACKERS:
+        for t in trackers:
             groups = defaultdict(list)
             for r in sel:
                 groups[(r["seq"], r["person"])].append(r[t])
@@ -235,10 +262,10 @@ def main():
         return out
 
     subsets = [(rows, "all events")]
-    for lo, hi, lab in DUR_BINS:
-        subsets.append(([r for r in rows if lo <= r["seconds"] < hi], f"duration {lab}"))
-    subsets.append(([r for r in rows if r["min_vis"] >= HEAVY_VIS], "depth partial (min vis 0.10-0.25)"))
-    subsets.append(([r for r in rows if r["min_vis"] < HEAVY_VIS], "depth heavy/full (min vis < 0.10)"))
+    for _, _, lab in DUR_BINS:
+        subsets.append(([r for r in rows if r["duration"] == lab], f"duration {lab}"))
+    subsets.append(([r for r in rows if not int(r["heavy"])], "depth partial (min vis 0.10-0.25)"))
+    subsets.append(([r for r in rows if int(r["heavy"])], "depth heavy/full (min vis < 0.10)"))
     for seq in SEQS:
         subsets.append(([r for r in rows if r["seq"] == seq], seq))
     summary = [summarize(s, lab) for s, lab in subsets]
@@ -252,22 +279,16 @@ def main():
               "mcnemar_exact_p": binomtest(only3, only3 + only31, 0.5).pvalue if only3 + only31 else float("nan")}
 
     ctrl = {}
-    for t in TRACKERS:
+    for t in trackers:
         outs = [r["outcome"] for r in ctrl_rows if r["tracker"] == t]
         groups = defaultdict(list)
         for r in ctrl_rows:
             if r["tracker"] == t:
                 groups[(r["seq"], r["person"])].append(r["outcome"])
         rec, n = rate(outs)
-        ctrl[t] = {"windows": n, "same_id_rate": rec, "ci": boot_ci(groups, K, KSL, rng_for("control", t)), **Counter(outs)}
+        ctrl[t] = {"windows": n, "same_id_rate": rec, "ci": list(boot_ci(groups, K, KSL, rng_for("control", t))), **Counter(outs)}
 
-    result = {"linking": link_report, "summary": summary, "paired": paired, "control_no_occlusion": ctrl}
-    (a.out / "occlusion_results.json").write_text(json.dumps(result, indent=1, default=float))
-    print(json.dumps({"paired": paired, "control": ctrl}, indent=1, default=float))
-    for s in summary:
-        print(f"{s['subset']:<38}" + "  ".join(
-            f"{t}: {s[f'{t} recovery']*100:5.1f}% [{s[f'{t} recovery_ci'][0]*100:4.1f}-{s[f'{t} recovery_ci'][1]*100:4.1f}] n={s[f'{t} events']}"
-            for t in TRACKERS))
+    return {"summary": summary, "paired": paired, "control_no_occlusion": ctrl}
 
 
 if __name__ == "__main__":

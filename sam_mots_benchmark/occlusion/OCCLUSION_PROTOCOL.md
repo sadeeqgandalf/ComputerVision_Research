@@ -3,7 +3,7 @@
 Fixed before any result of this analysis was computed (30 Sep 2026). Question: **when a
 pedestrian is occluded and reappears, does the tracker give them the same identity?**
 Inputs are the exact tracker files scored by TrackEval in the main benchmark (see
-`../PROTOCOL.md`); nothing is re-run.
+`../PROTOCOL.md`); the analysis reuses saved predictions.
 
 ## Data
 - Masks and identities: MOTS20 train ground truth (TrackEval `data.zip`), class 2
@@ -50,8 +50,8 @@ mask IoU, keeping pairs with IoU >= 0.5 (the CLEAR-MOT matching criterion).
   the ID and where only SAM 3.1 did (McNemar exact test).
 - **Control (no occlusion)**: non-overlapping 1-s windows in which the person is matched at the
   start and stays visible (>= 0.5) throughout; outcome at the end of the window is kept / switched
-  / lost as above, and the same rate is reported. This separates identity loss caused by
-  occlusion from identity drift in general.
+  / lost as above, and the same rate is reported. This is a descriptive comparison:
+  control windows depend on each tracker's matches and do not identify a causal effect.
 
 All thresholds above are fixed here and are not tuned on the results.
 
@@ -60,3 +60,34 @@ TrackR-CNN (the official MOTS20 reference outputs in TrackEval's `data.zip`) is 
 tracker so every table has the benchmark reference. The bootstrap now uses an independent random
 stream per (subset, tracker), so a confidence interval does not depend on which trackers are
 analysed. All definitions and thresholds above are unchanged.
+
+## Amendment 2 (17 Nov 2026, after the step 1 failure diagnosis)
+Occlusion events come from MOT17 visibility, but outcomes are scored against MOTS20 masks. In 39 of
+the 245 events MOTS20 has no mask for the person in the 1 s before or the 2 s after the hide, so no
+tracker can be matched there: all 6 of SAM 3's "lost" events and 33 of its 42 "not tracked before"
+events are of this kind. From now on an event is **scoreable** only if the person has at least one
+MOTS20 mask in the 1 s window before and at least one in the 2 s window after
+(`occlusion_analysis.py --scoreable-only`, 206 events). All other definitions and thresholds are
+unchanged. This rule was found while diagnosing results that were already published, so both
+versions are reported: the [original](evidence/original.json) and the [scoreable one](evidence/scoreable.json).
+Every new run is scored on scoreable events.
+
+## Replication and sensitivity analysis (15 Dec 2026, post hoc)
+
+Reran matching on the stored predictions for all four sequences. The two versions use
+the same event outcomes, with an explicit `scoreable` flag for the amendment. This
+flag requires ground-truth masks, never a successful prediction. The denominator
+still excludes events with no pre-ID for the relevant tracker. The script exports
+the unfiltered ledger by default; `--scoreable-only` runs the amended analysis directly.
+
+For the **paired gap**, restrict to events where both trackers have a pre-ID. Take
+the event-weighted mean of `kept_SAM3 − kept_SAM3.1` and resample the contributing
+people (sequence and person together), 10,000 times, seed 42, with replacement.
+Both predictions move together. Report the 2.5th and 97.5th percentiles and repeat
+the point estimate leaving each sequence out. The original exact McNemar calculation
+is retained as a historical statistic; events for one person are not independent.
+Neither interval captures dataset shift or variation across model runs.
+
+The public ledger bins duration and visibility before publication, replaces person IDs
+with cluster indices and aggregates the visible controls by person, tracker and outcome.
+See [RESULTS.md](RESULTS.md) for rerun commands and score denominators.

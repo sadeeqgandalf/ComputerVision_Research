@@ -1,0 +1,30 @@
+{
+  "MOTS20-02": {
+    "people": 37,
+    "linked": 35,
+    "unlinked": 2,
+    "vote_agreement": 1.0,
+    "fps": 30.0
+  },
+  "MOTS20-05": {
+    "people": 103,
+    "linked": 96,
+    "unlinked": 7,
+    "vote_agreement": 0.9218,
+    "fps": 14.0
+  },
+  "MOTS20-09": {
+    "people": 26,
+    "linked": 25,
+    "unlinked": 1,
+    "vote_agreement": 0.9961,
+    "fps": 30.0
+  },
+  "MOTS20-11": {
+    "people": 62,
+    "linked": 48,
+    "unlinked": 14,
+    "vote_agreement": 0.9998,
+    "fps": 30.0
+  }
+}

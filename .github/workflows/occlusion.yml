@@ -1,0 +1,21 @@
+name: Occlusion benchmark
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install CPU evaluation dependencies
+        run: |
+          uv venv --python 3.13
+          uv pip install -r sam_mots_benchmark/occlusion/requirements.txt pytest filterpy opencv-python-headless
+          uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Recompute original and amended results
+        run: .venv/bin/python sam_mots_benchmark/occlusion/replicate.py
+      - name: Check the EKF identity layer
+        run: .venv/bin/python sam_mots_benchmark/ekf/ekf_relink.py
+      - name: Verify scoring, matching, overlays and estimation
+        run: .venv/bin/python -m pytest -q tests

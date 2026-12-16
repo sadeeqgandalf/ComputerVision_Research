@@ -70,3 +70,4 @@ sam_mots_benchmark/ekf/_data/
 sam_mots_benchmark/**/results/
 sam_mots_benchmark/**/logs/
 sam_mots_benchmark/**/videos/
+wandb/
